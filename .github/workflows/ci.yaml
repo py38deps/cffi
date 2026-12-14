@@ -93,6 +93,14 @@ jobs:
           - { spec: cp315-musllinux_x86_64, arch: x86_64 }
           - { spec: cp315t-musllinux_x86_64, arch: x86_64 }
 
+          # x86_64 musllinux_1_1 (last image with musl 1.1, CPython 3.8-3.13)
+          - { spec: cp38-musllinux_x86_64, arch: x86_64, omit: ${{ env.skip_ci_redundant_jobs }}, cibw_version: 'cibuildwheel<4', musllinux_img: 'quay.io/pypa/musllinux_1_1_x86_64:2024.10.26-1' }
+          - { spec: cp39-musllinux_x86_64, arch: x86_64, omit: ${{ env.skip_ci_redundant_jobs }}, musllinux_img: 'quay.io/pypa/musllinux_1_1_x86_64:2024.10.26-1' }
+          - { spec: cp310-musllinux_x86_64, arch: x86_64, omit: ${{ env.skip_ci_redundant_jobs }}, musllinux_img: 'quay.io/pypa/musllinux_1_1_x86_64:2024.10.26-1' }
+          - { spec: cp311-musllinux_x86_64, arch: x86_64, omit: ${{ env.skip_ci_redundant_jobs }}, musllinux_img: 'quay.io/pypa/musllinux_1_1_x86_64:2024.10.26-1' }
+          - { spec: cp312-musllinux_x86_64, arch: x86_64, omit: ${{ env.skip_ci_redundant_jobs }}, musllinux_img: 'quay.io/pypa/musllinux_1_1_x86_64:2024.10.26-1' }
+          - { spec: cp313-musllinux_x86_64, arch: x86_64, omit: ${{ env.skip_ci_redundant_jobs }}, musllinux_img: 'quay.io/pypa/musllinux_1_1_x86_64:2024.10.26-1' }
+
           # i686 manylinux
           - { spec: cp38-manylinux_i686, arch: i686, omit: ${{ env.skip_ci_redundant_jobs }}, cibw_version: 'cibuildwheel<4', manylinux_img: 'quay.io/pypa/manylinux2014:2026.05.02-2' }
           - { spec: cp39-manylinux_i686, arch: i686, omit: ${{ env.skip_ci_redundant_jobs }} }
@@ -108,6 +116,12 @@ jobs:
           - { spec: cp310-musllinux_i686, arch: i686, omit: ${{ env.skip_ci_redundant_jobs }} }
           - { spec: cp311-musllinux_i686, arch: i686 }
           # omit i686 releases after 3.11
+
+          # i686 musllinux_1_1 (last image with musl 1.1, CPython 3.8-3.13)
+          - { spec: cp38-musllinux_i686, arch: i686, omit: ${{ env.skip_ci_redundant_jobs }}, cibw_version: 'cibuildwheel<4', musllinux_img: 'quay.io/pypa/musllinux_1_1_i686:2024.10.26-1' }
+          - { spec: cp39-musllinux_i686, arch: i686, omit: ${{ env.skip_ci_redundant_jobs }}, musllinux_img: 'quay.io/pypa/musllinux_1_1_i686:2024.10.26-1' }
+          - { spec: cp310-musllinux_i686, arch: i686, omit: ${{ env.skip_ci_redundant_jobs }}, musllinux_img: 'quay.io/pypa/musllinux_1_1_i686:2024.10.26-1' }
+          - { spec: cp311-musllinux_i686, arch: i686, omit: ${{ env.skip_ci_redundant_jobs }}, musllinux_img: 'quay.io/pypa/musllinux_1_1_i686:2024.10.26-1' }
 
           # aarch64 manylinux
           - { spec: cp38-manylinux_aarch64, arch: aarch64, omit: ${{ env.skip_ci_redundant_jobs }}, cibw_version: 'cibuildwheel<4', manylinux_img: 'quay.io/pypa/manylinux2014:2026.05.02-2' }
@@ -132,6 +146,14 @@ jobs:
           - { spec: cp314t-musllinux_aarch64, arch: aarch64, omit: ${{ env.skip_ci_redundant_jobs }} }
           - { spec: cp315-musllinux_aarch64, arch: aarch64 }
           - { spec: cp315t-musllinux_aarch64, arch: aarch64 }
+
+          # aarch64 musllinux_1_1 (last image with musl 1.1, CPython 3.8-3.13)
+          - { spec: cp38-musllinux_aarch64, arch: aarch64, omit: ${{ env.skip_ci_redundant_jobs }}, cibw_version: 'cibuildwheel<4', musllinux_img: 'quay.io/pypa/musllinux_1_1_aarch64:2024.10.26-1' }
+          - { spec: cp39-musllinux_aarch64, arch: aarch64, omit: ${{ env.skip_ci_redundant_jobs }}, musllinux_img: 'quay.io/pypa/musllinux_1_1_aarch64:2024.10.26-1' }
+          - { spec: cp310-musllinux_aarch64, arch: aarch64, omit: ${{ env.skip_ci_redundant_jobs }}, musllinux_img: 'quay.io/pypa/musllinux_1_1_aarch64:2024.10.26-1' }
+          - { spec: cp311-musllinux_aarch64, arch: aarch64, omit: ${{ env.skip_ci_redundant_jobs }}, musllinux_img: 'quay.io/pypa/musllinux_1_1_aarch64:2024.10.26-1' }
+          - { spec: cp312-musllinux_aarch64, arch: aarch64, omit: ${{ env.skip_ci_redundant_jobs }}, musllinux_img: 'quay.io/pypa/musllinux_1_1_aarch64:2024.10.26-1' }
+          - { spec: cp313-musllinux_aarch64, arch: aarch64, omit: ${{ env.skip_ci_redundant_jobs }}, musllinux_img: 'quay.io/pypa/musllinux_1_1_aarch64:2024.10.26-1' }
 
           # ppc64le manylinux
           - { spec: cp38-manylinux_ppc64le, arch: ppc64le, test_args: '{package}/src/c', omit: ${{ env.skip_slow_jobs }}, cibw_version: 'cibuildwheel<4', manylinux_img: 'quay.io/pypa/manylinux2014:2026.05.02-2' }
